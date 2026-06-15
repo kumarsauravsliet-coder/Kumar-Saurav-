@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kumar Saurav | Mechanical Engineer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--bg2:#111827;--bg3:#1a2235;--blue:#378ADD;--blue-light:#85B7EB;--text:#e2e8f0;--muted:#94a3b8;--border:#1e3a5f}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:var(--blue-light);text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,26,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-size:18px;font-weight:600;color:var(--blue-light)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:13px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+section{max-width:1000px;margin:auto;padding:4rem 2rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+.hero-tag{display:inline-block;background:rgba(55,138,221,0.15);border:1px solid rgba(55,138,221,0.3);color:var(--blue-light);font-size:13px;padding:4px 14px;border-radius:20px;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.2;margin-bottom:.5rem}
+.hero h1 span{color:var(--blue)}
+.hero-sub{font-size:1rem;color:var(--blue-light);margin-bottom:1rem;font-weight:500}
+.hero p{font-size:1rem;color:var(--muted);max-width:620px;margin-bottom:1.5rem}
+.contact-line{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2rem}
+.contact-line a,.contact-line span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.contact-line a:hover{color:var(--blue-light)}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.btn{padding:10px 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:all .2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#185FA5}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue-light)}
+.stat-row{display:flex;gap:2rem;flex-wrap:wrap}
+.stat .num{font-size:2rem;font-weight:700;color:var(--blue)}
+.stat .lbl{font-size:11px;color:var(--muted)}
+.section-label{font-size:12px;color:var(--blue);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem}
+.section-title{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:2rem;font-size:14px}
+.divider{border:none;border-top:1px solid var(--border)}
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1.25rem}
+.exp-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:1.25rem 1.5rem}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.exp-title{font-size:15px;font-weight:600}
+.exp-org{font-size:13px;color:var(--blue-light);margin-bottom:.25rem}
+.exp-date{font-size:12px;color:var(--muted);white-space:nowrap}
+.exp-loc{font-size:12px;color:var(--muted)}
+.exp-card p{font-size:13px;color:var(--muted);margin-top:.5rem}
+.exp-card ul{margin-top:.5rem;padding-left:1.25rem}
+.exp-card ul li{font-size:13px;color:var(--muted);margin-bottom:.2rem}
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;transition:border-color .2s}
+.skill-card:hover{border-color:var(--blue)}
+.skill-card h4{font-size:13px;font-weight:600;margin-bottom:.4rem;color:var(--blue-light)}
+.skill-card p{font-size:12px;color:var(--muted)}
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:border-color .2s}
+.proj-card:hover{border-color:var(--blue)}
+.proj-tag{font-size:11px;background:rgba(55,138,221,0.12);color:var(--blue-light);border:1px solid rgba(55,138,221,0.25);padding:2px 10px;border-radius:20px;display:inline-block;margin-bottom:.6rem}
+.proj-card h3{font-size:14px;font-weight:600;margin-bottom:.4rem}
+.proj-card p{font-size:13px;color:var(--muted)}
+.proj-card ul{padding-left:1.1rem;margin-top:.4rem}
+.proj-card ul li{font-size:12px;color:var(--muted);margin-bottom:.2rem}
+.proj-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tool-pill{font-size:11px;background:var(--bg3);border:1px solid var(--border);padding:2px 9px;border-radius:20px;color:var(--muted)}
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.edu-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.edu-card .year{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:.3rem}
+.edu-card h3{font-size:14px;font-weight:600;margin-bottom:.2rem}
+.edu-card p{font-size:12px;color:var(--muted)}
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.ach-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:flex-start;gap:.75rem}
+.ach-icon{font-size:22px;flex-shrink:0}
+.ach-card h4{font-size:13px;font-weight:600;margin-bottom:.15rem}
+.ach-card p{font-size:12px;color:var(--muted)}
+/* ACTIVITIES */
+.act-list{display:flex;flex-direction:column;gap:.75rem}
+.act-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.75rem;align-items:flex-start}
+.act-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:.55rem}
+.act-item h4{font-size:14px;font-weight:600;margin-bottom:.1rem}
+.act-item p{font-size:13px;color:var(--muted)}
+/* CONTACT */
+.contact-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center;max-width:600px;margin:auto}
+.contact-box h3{font-size:1.4rem;margin-bottom:.4rem}
+.contact-box p{color:var(--muted);font-size:14px;margin-bottom:1.75rem}
+.c-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.c-link{display:flex;align-items:center;gap:.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 16px;font-size:13px;color:var(--text);transition:all .2s}
+.c-link:hover{border-color:var(--blue);color:var(--blue-light)}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
+@media(max-width:640px){.project-grid,.edu-grid{grid-template-columns:1fr!important}.nav-links{display:none}.exp-header{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">KS</span>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">B.E. Mechanical Engineering · SLIET</div>
+  <h1>Kumar <span>Saurav</span></h1>
+  <div class="hero-sub">Welding Technology Specialist · VR Simulation · CAD Design</div>
+  <p>Mechanical engineering undergraduate with dual IIT Roorkee research internships, a Diploma with 8.10 CGPA, and hands-on experience in VR welding simulation, 3D modeling, and manufacturing processes.</p>
+  <div class="contact-line">
+    <a href="mailto:kumar.saurav.sliet@gmail.com">✉ kumar.saurav.sliet@gmail.com</a>
+    <span>📞 +91 93628 75174</span>
+    <a href="https://www.linkedin.com/in/kumar-saurav-368762233" target="_blank">🔗 LinkedIn</a>
+    <span>📍 Nalanda, Bihar</span>
+  </div>
+  <div class="btn-row">
+    <a href="#experience"><button class="btn btn-primary">View Experience</button></a>
+    <a href="#contact"><button class="btn btn-outline">Get in Touch</button></a>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="num">7.60</div><div class="lbl">B.E. CGPA</div></div>
+    <div class="stat"><div class="num">8.10</div><div class="lbl">Diploma CGPA</div></div>
+    <div class="stat"><div class="num">2×</div><div class="lbl">IIT Roorkee Intern</div></div>
+    <div class="stat"><div class="num">5+</div><div class="lbl">Awards Won</div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience & Internships</div>
+  <h2 class="section-title">Where I've worked</h2>
+  <p class="section-sub">Research internships at one of India's premier technical institutions.</p>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Research Intern — VR Welding Simulator</div>
+          <div class="exp-org">Indian Institute of Technology Roorkee (IIT-R)</div>
+          <div class="exp-loc">📍 Haridwar, Uttarakhand</div>
+        </div>
+        <div class="exp-date">Jun 2025 – Jul 2025</div>
+      </div>
+      <p>Worked on <em>"Virtual Welding Simulator for Interactive Training of Welding Processes using Multimodal Interfaces"</em> — developed a prototype VR simulator for welding education.</p>
+      <ul>
+        <li>Built real-time simulation and 3D visualization of welding bead formation</li>
+        <li>Integrated multimodal interaction for immersive, realistic training experiences</li>
+        <li>Designed visual training guides and interactive assessment interfaces for novice workers</li>
+        <li>User study confirmed improved welding training outcomes via visual guidance and instant feedback</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Research Intern — CAD & Welding Study</div>
+          <div class="exp-org">Indian Institute of Technology Roorkee (IIT-R)</div>
+          <div class="exp-loc">📍 Haridwar, Uttarakhand</div>
+        </div>
+        <div class="exp-date">Jun 2023 – Jul 2023</div>
+      </div>
+      <ul>
+        <li>Developed skills in software drafting, 2D and 3D CAD modeling, and welding annotation</li>
+        <li>Conducted literature survey on TIG (GTAW) welding processes and industrial applications</li>
+        <li>Demonstrated proficiency across multiple welding process categories</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">In-House Trainee — Workshop Practices</div>
+          <div class="exp-org">SLIET, Sant Longowal Institute of Engineering and Technology</div>
+          <div class="exp-loc">📍 Sangrur, Punjab</div>
+        </div>
+        <div class="exp-date">Jun 2022</div>
+      </div>
+      <ul>
+        <li>Completed hands-on training in industrial tools, workshop practices, and manufacturing processes</li>
+        <li>Gained practical knowledge of material properties and fabrication processes</li>
+        <li>Operated standard workshop machinery under supervision with focus on safety and precision</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">What I've built</h2>
+  <p class="section-sub">Research, academic, and applied engineering projects.</p>
+  <div class="project-grid">
+
+    <div class="proj-card">
+      <div class="proj-tag">IIT Roorkee · Research</div>
+      <h3>VR Welding Simulator</h3>
+      <p>Immersive virtual reality training system with real-time bead feedback, multimodal interaction, and interactive assessment for welding education.</p>
+      <div class="proj-tools">
+        <span class="tool-pill">Virtual Reality</span><span class="tool-pill">Real-time Simulation</span><span class="tool-pill">3D Visualization</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-tag">IIT Roorkee · CAD</div>
+      <h3>3D Mechanical Modeling</h3>
+      <p>Detailed CAD models and simulations of mechanical components including welding annotation and 2D/3D drafting.</p>
+      <div class="proj-tools">
+        <span class="tool-pill">AutoCAD</span><span class="tool-pill">Fusion 360</span><span class="tool-pill">Welding Annotation</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-tag">SLIET · Academic</div>
+      <h3>Piezoelectric Footstep Energy Generation</h3>
+      <ul>
+        <li>Converts footstep mechanical pressure into electrical energy via piezoelectric sensors</li>
+        <li>Rectifier + voltage regulator for stable ~5V output under repeated load</li>
+        <li>Explored applications in railway stations and public footpaths</li>
+      </ul>
+      <div class="proj-tools">
+        <span class="tool-pill">Piezoelectricity</span><span class="tool-pill">Energy Harvesting</span><span class="tool-pill">Circuit Design</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-tag">SLIET · Manufacturing</div>
+      <h3>Workshop Fabrication Projects</h3>
+      <p>Hands-on fabrication using welding processes, machining, and standard workshop tools. Focus on precision, material properties, and manufacturing best practices.</p>
+      <div class="proj-tools">
+        <span class="tool-pill">Welding</span><span class="tool-pill">Machining</span><span class="tool-pill">Fabrication</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">Technical expertise</h2>
+  <p class="section-sub">Built through research internships, coursework, and hands-on training.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>Welding Processes</h4>
+      <p>SMAW, GMAW, GTAW/TIG, FCAW, SAW, PAW — process selection & annotation</p>
+    </div>
+    <div class="skill-card">
+      <h4>CAD & Design</h4>
+      <p>AutoCAD (2D drafting), Fusion 360 (3D modeling & simulation)</p>
+    </div>
+    <div class="skill-card">
+      <h4>VR Simulation</h4>
+      <p>Virtual reality system development for interactive industrial training</p>
+    </div>
+    <div class="skill-card">
+      <h4>Fabrication & Manufacturing</h4>
+      <p>Mechanical fabrication, workshop practices, machining, manufacturing processes</p>
+    </div>
+    <div class="skill-card">
+      <h4>Materials Science</h4>
+      <p>Fe-C diagram, heat treatment, microstructures, TTT/CCT, NDT methods</p>
+    </div>
+    <div class="skill-card">
+      <h4>Soft Skills</h4>
+      <p>Technical leadership, team collaboration, research & analysis, problem solving</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic background</h2>
+  <p class="section-sub">Strong foundation across engineering diploma, degree, and school.</p>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="year">2024 – 2027 (Pursuing)</div>
+      <h3>B.E. Mechanical Engineering</h3>
+      <p>SLIET, Longowal<br/>CGPA: 7.60 / 10 (till 5th Sem)</p>
+    </div>
+    <div class="edu-card">
+      <div class="year">2021 – 2024</div>
+      <h3>Diploma in Mechanical Engineering</h3>
+      <p>SLIET, Longowal<br/>CGPA: 8.10 / 10</p>
+    </div>
+    <div class="edu-card">
+      <div class="year">2021</div>
+      <h3>Class X — NBSE</h3>
+      <p>Nagaland Board<br/>81% — Top 5 in District</p>
+    </div>
+  </div>
+  <div style="margin-top:1rem;font-size:13px;color:var(--muted)">🌐 Languages: English · Hindi</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Achievements & Activities</div>
+  <h2 class="section-title">Recognition & involvement</h2>
+  <p class="section-sub">Awards, competitions, and campus leadership roles.</p>
+  <div class="ach-grid" style="margin-bottom:1.5rem">
+    <div class="ach-card"><div class="ach-icon">🥇</div><div><h4>1st Prize — Trussload</h4><p>Tech Fest, SLIET</p></div></div>
+    <div class="ach-card"><div class="ach-icon">🥇</div><div><h4>1st Prize — Fabricuer</h4><p>Tech Fest, SLIET</p></div></div>
+    <div class="ach-card"><div class="ach-icon">🥈</div><div><h4>Silver Medal</h4><p>Mathematics Competition</p></div></div>
+    <div class="ach-card"><div class="ach-icon">✍️</div><div><h4>2nd Prize</h4><p>Essay Writing Competition</p></div></div>
+    <div class="ach-card"><div class="ach-icon">🏫</div><div><h4>Top 5 in District</h4><p>Class X Board Examinations, NBSE</p></div></div>
+  </div>
+  <div class="act-list">
+    <div class="act-item"><div class="act-dot"></div><div><h4>NCC Cadet</h4><p>National Cadet Corps — developed discipline and leadership skills</p></div></div>
+    <div class="act-item"><div class="act-dot"></div><div><h4>Technical Team Member — Endeavor Technical Club</h4><p>Contributed to technical events and workshops at SLIET</p></div></div>
+    <div class="act-item"><div class="act-dot"></div><div><h4>Core Team Member — SADS SLIET</h4><p>Active participation in student association activities</p></div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-box">
+    <h3>Let's connect</h3>
+    <p>Open to campus placements, research opportunities, and roles in mechanical engineering, welding technology, and manufacturing.</p>
+    <div class="c-links">
+      <a class="c-link" href="mailto:kumar.saurav.sliet@gmail.com">✉ kumar.saurav.sliet@gmail.com</a>
+      <a class="c-link" href="tel:+919362875174">📞 +91 93628 75174</a>
+      <a class="c-link" href="https://www.linkedin.com/in/kumar-saurav-368762233" target="_blank">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Kumar Saurav · B.E. Mechanical Engineering · SLIET, Longowal</p>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const el=document.querySelector(a.getAttribute('href'));
+    if(el)el.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
